@@ -1,1 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 28px;
+  --icon-xl: 64px;
+}
+
+lucide-icon svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.icon-lg svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.icon-xl svg {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+}

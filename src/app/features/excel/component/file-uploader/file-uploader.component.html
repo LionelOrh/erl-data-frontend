@@ -1,0 +1,45 @@
+<section class="file-uploader-container">
+  <div class="file-uploader__bloq" 
+       [class.uploading]="isUploading"
+       (dragover)="$event.preventDefault()" 
+       (drop)="$event.preventDefault(); onFileSelected($event)">
+
+    @if (!isUploading && !isUploadComplete) {
+      <h3>Arrastra y suelta tu archivo aquí</h3>
+      <p>o haz clic para seleccionar un archivo</p>
+      <div>
+        <lucide-icon name="upload" class="icon-lg"></lucide-icon>
+        <input type="file" 
+               class="file-uploader__input"
+               accept=".xls,.xlsx"
+               (change)="onFileSelected($event)"
+               [attr.aria-label]="'Seleccionar archivo Excel'"/>
+      </div>
+    } @else {
+      <div class="upload-progress" role="alert" aria-live="polite">
+        <h4>{{selectedFile?.name}}</h4>
+        <p>{{statusMessage}}</p>
+
+        <div class="progress-bar">
+          <div class="progress-bar__fill" [style.width.%]="progress"></div>
+        </div>
+
+        @if (uploadStatus === 'completed') {
+          <div class="success-message">
+            <p>¡Archivo procesado correctamente!</p>
+            <button class="reset-button" (click)="resetUploader()">
+              <lucide-icon name="upload" class="icon-sm"></lucide-icon>
+              Subir otro archivo
+            </button>
+          </div>
+        }
+
+        @if (error) {
+          <div class="error-message" role="alert">
+            {{error}}
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
