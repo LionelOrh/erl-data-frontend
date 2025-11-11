@@ -75,7 +75,7 @@ export class FileUploaderComponent implements OnDestroy {
     this.progress = 0;
     this.error = null;
 
-    // 1) subimos el archivo (el backend devolverá { sessionId })
+   
     this.uploadService.upload(this.selectedFile)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -84,7 +84,7 @@ export class FileUploaderComponent implements OnDestroy {
             this.progress = Math.round(100 * event.loaded / (event.total || 1));
             this.statusMessage = `Subiendo archivo... ${this.progress}%`;
           } else if (event.type === HttpEventType.Response) {
-            // aquí el backend respondió con body que debe contener { sessionId }
+           
             const body: any = event.body;
             const sessionId = body?.sessionId;
             if (!sessionId) {
@@ -95,7 +95,7 @@ export class FileUploaderComponent implements OnDestroy {
             this.uploadStatus = 'processing';
             this.statusMessage = 'Esperando conexión de WebSocket...';
 
-            // 2) conectar WebSocket y luego iniciar el proceso
+           
             this.startProcessing(sessionId);
           }
         },
@@ -108,7 +108,7 @@ export class FileUploaderComponent implements OnDestroy {
    */
   private async startProcessing(sessionId: string) {
     try {
-      // Conectar y esperar a que el socket confirme conexión (el servicio resuelve la Promise en onConnect)
+  
       await this.webSocketService.connect(sessionId);
 
       this.webSocketService.onProgress()
@@ -138,11 +138,10 @@ export class FileUploaderComponent implements OnDestroy {
           }
         });
 
-      // 3) cuando estamos conectados, llamamos al backend para que comience el procesamiento
+
       this.uploadService.process(sessionId).subscribe({
         next: () => {
-          // La respuesta de este endpoint solo dice que el procesamiento inició;
-          // Los updates reales vendrán por WebSocket.
+         
           this.statusMessage = 'Procesamiento iniciado en el servidor...';
         },
         error: (err) => {

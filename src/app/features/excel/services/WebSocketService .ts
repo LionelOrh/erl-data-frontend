@@ -11,7 +11,7 @@ export class WebSocketService {
     private stompClient?: Client;
     private progressSubject = new Subject<any>();
 
-    // connect ahora devuelve Promise<void> que se resuelve cuando onConnect se dispara
+   
     connect(sessionId: string): Promise<void> {
         return new Promise((resolve, reject) => {
             const socket = new SockJS(`${environment.api.baseUrl}/ws`);
@@ -21,7 +21,7 @@ export class WebSocketService {
                 reconnectDelay: 5000,
                 onConnect: () => {
                     console.log('✅ WebSocket conectado');
-                    // subscribe
+                    
                     this.stompClient?.subscribe(`/topic/progress/${sessionId}`, (message: IMessage) => {
                         if (message.body) {
                             const data = JSON.parse(message.body);
@@ -36,7 +36,6 @@ export class WebSocketService {
                     reject(new Error(errorMsg));
 
                 },
-                // opcional: onWebSocketClose / onDisconnect hooks si quieres manejar mejor
             });
 
             try {
